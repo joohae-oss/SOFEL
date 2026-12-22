@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOFEL (소펠) | 떨어뜨려도 깨지지 않는 더마 색조</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Fredoka (soft rounded brand wordmark) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sofel: {
+              blue: '#C4D3E6',
+              blueLight: '#DCE6F2',
+              blueDark: '#8CA6C6',
+              blueDeep: '#6B88AC',
+              cream: '#FAF8F4',
+              creamDark: '#F2EDE4',
+              ink: '#2B313B',
+              muted: '#5B6472',
+              pink: '#E4A8B2',
+              peach: '#F0B69F',
+              beige: '#DEC0A8',
+              shimmer: '#F3ECE5'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            logo: ['"Fredoka"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F2EDE4;
+      color: #2B313B;
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft Organic Squishy Shadow */
+    .squishy-shadow {
+      box-shadow:
+        0 20px 40px -12px rgba(107, 136, 172, 0.35),
+        inset 0 -8px 16px rgba(107, 136, 172, 0.25),
+        inset 0 8px 14px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Interactive Squishy Compact Animation */
+    .compact-wrap {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+    .compact-wrap:hover {
+      transform: scale(1.03, 0.98);
+    }
+    .compact-wrap.is-squished {
+      animation: squishBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes squishBounce {
+      0% { transform: scale(1, 1); }
+      25% { transform: scale(1.12, 0.84) translateY(6px); }
+      50% { transform: scale(0.95, 1.07) translateY(-4px); }
+      75% { transform: scale(1.03, 0.97) translateY(1px); }
+      100% { transform: scale(1, 1); }
+    }
+
+    /* Drop Test Animations */
+    @keyframes hardDropShatter {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(96px) rotate(12deg); opacity: 1; }
+      60% { transform: translateY(90px) rotate(-6deg) scale(1.04, 0.92); opacity: 1; }
+      100% { transform: translateY(96px) rotate(8deg); opacity: 1; }
+    }
+    @keyframes softDropBounce {
+      0% { transform: translateY(0) scale(1, 1); }
+      45% { transform: translateY(96px) scale(1.14, 0.82); }
+      62% { transform: translateY(58px) scale(0.93, 1.08); }
+      78% { transform: translateY(96px) scale(1.06, 0.94); }
+      90% { transform: translateY(84px) scale(0.98, 1.02); }
+      100% { transform: translateY(96px) scale(1, 1); }
+    }
+    .anim-hard-drop {
+      animation: hardDropShatter 0.9s ease-in forwards;
+    }
+    .anim-soft-drop {
+      animation: softDropBounce 1.15s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    /* Smooth Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.active .faq-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="py-0 sm:py-8">
+
+  <!-- Main Centered Wadiz-style Detail Container -->
+  <main class="max-w-[780px] mx-auto bg-sofel-cream shadow-xl sm:rounded-3xl overflow-hidden border border-white/80 pb-24">
+
+    <!-- Top Floating Header -->
+    <header class="sticky top-0 z-40 bg-sofel-cream/90 backdrop-blur-md border-b border-sofel-blueLight/80 px-5 py-3 flex items-center justify-between">
+      <a href="#intro" class="font-logo text-2xl tracking-wider text-sofel-blueDeep flex items-center gap-2">
+        SOFEL
+        <span class="font-sans text-[10px] font-semibold bg-sofel-blueLight text-sofel-blueDeep px-2 py-0.5 rounded-full">소펠</span>
+      </a>
+      <a href="#rewards" class="text-xs font-bold bg-sofel-blueDeep text-white px-4 py-2 rounded-full hover:bg-sofel-ink transition shadow-sm">
+        펀딩 리워드 보기
+      </a>
+    </header>
+
+    <!-- ==========================================
+         SECTION 1: 인트로 (오프닝) — 첫 3초 후킹
+    =========================================== -->
+    <section id="intro" class="relative bg-gradient-to-b from-sofel-blueLight via-sofel-blue/40 to-sofel-cream px-6 pt-12 pb-16 text-center overflow-hidden">
+      <!-- Subtle decorative blobs -->
+      <div class="absolute -top-16 -left-16 w-56 h-56 bg-white/40 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute top-24 -right-20 w-64 h-64 bg-sofel-blue/40 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <!-- Badges -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6">
+          <span class="text-[11px] font-semibold bg-white/90 text-sofel-blueDeep px-3 py-1 rounded-full shadow-sm border border-sofel-blueLight">🌿 Biodegradable</span>
+          <span class="text-[11px] font-semibold bg-white/90 text-sofel-blueDeep px-3 py-1 rounded-full shadow-sm border border-sofel-blueLight">🐰 Vegan</span>
+          <span class="text-[11px] font-semibold bg-white/90 text-sofel-blueDeep px-3 py-1 rounded-full shadow-sm border border-sofel-blueLight">💧 Panthenol</span>
+          <span class="text-[11px] font-semibold bg-white/90 text-sofel-blueDeep px-3 py-1 rounded-full shadow-sm border border-sofel-blueLight">✨ PDRN</span>
+        </div>
+
+        <!-- Organic Brand Wordmark -->
+        <div class="mb-4">
+          <h1 class="font-logo text-5xl sm:text-6xl font-bold tracking-widest text-white drop-shadow-[0_3px_10px_rgba(107,136,172,0.45)]">
+            SOFEL
+          </h1>
+          <p class="text-xs font-medium tracking-[0.22em] text-sofel-blueDeep mt-1 uppercase">Derma Color Cosmetics</p>
+        </div>
+
+        <!-- Main Headline -->
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-sofel-ink leading-snug mt-6 mb-4 break-keep">
+          떨어뜨려도 깨지지 않는,<br />
+          <span class="text-sofel-blueDeep">바를수록 편안한</span> 더마 색조
+        </h2>
+
+        <p class="text-sm sm:text-base text-sofel-muted max-w-md mx-auto leading-relaxed break-keep mb-8">
+          바쁜 아침, 지하철에서, 카페 파우치 속에서.<br />
+          하루에도 몇 번씩 꺼내는 팩트니까—<br />
+          충격은 말랑하게 흡수하고 피부엔 편안함만 남겼습니다.
+        </p>
+
+        <!-- Interactive Squishy Compact Visual -->
+        <div class="flex flex-col items-center justify-center my-6">
+          <div id="heroCompact" class="compact-wrap w-56 h-56 sm:w-64 sm:h-64 rounded-[42%] bg-gradient-to-br from-sofel-blueLight via-sofel-blue to-sofel-blueDark squishy-shadow flex flex-col items-center justify-center relative border-4 border-white/60">
+            <!-- Soft inner ridge -->
+            <div class="w-[82%] h-[82%] rounded-[40%] border border-white/35 flex flex-col items-center justify-center">
+              <span class="font-logo text-3xl sm:text-4xl tracking-wider text-white/95 drop-shadow-sm">SOFEL</span>
+              <span class="text-[10px] text-white/80 tracking-widest mt-1 font-medium">SQUISHY CUSHION</span>
+            </div>
+            <!-- Small latch -->
+            <div class="absolute bottom-2.5 w-14 h-2 rounded-full bg-white/50"></div>
+          </div>
+          <button id="squishBtn" type="button" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-sofel-blueDeep bg-white px-4 py-2 rounded-full shadow-sm border border-sofel-blueLight hover:bg-sofel-blueLight/40 transition">
+            <span>👆</span> 콕 눌러서 말랑함 느껴보기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: 문제 공감 & 브릿지 — 왜 만들었나
+    =========================================== -->
+    <section class="px-6 py-16 bg-white reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold tracking-widest text-sofel-blueDeep uppercase">Why We Made This</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink mt-2 break-keep">
+          파우치를 열 때마다<br />한 번쯤 겪어보셨죠?
+        </h2>
+      </div>
+
+      <!-- 3 Pain Point Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+        <div class="bg-sofel-cream rounded-2xl p-5 border border-sofel-creamDark text-center">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sofel-blueLight/70 flex items-center justify-center text-2xl">💔</div>
+          <span class="inline-block text-[11px] font-bold text-sofel-blueDeep mb-1">불편 01</span>
+          <h3 class="text-base font-bold text-sofel-ink mb-2 break-keep">파우치 속 낙하 파손과 가루 날림</h3>
+          <p class="text-xs text-sofel-muted leading-relaxed break-keep">
+            한 번만 떨어뜨려도 산산조각 나는 섀도우, 가루로 범벅이 된 파우치 속 스트레스.
+          </p>
+        </div>
+
+        <div class="bg-sofel-cream rounded-2xl p-5 border border-sofel-creamDark text-center">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sofel-blueLight/70 flex items-center justify-center text-2xl">♻️</div>
+          <span class="inline-block text-[11px] font-bold text-sofel-blueDeep mb-1">불편 02</span>
+          <h3 class="text-base font-bold text-sofel-ink mb-2 break-keep">죄책감 남는 플라스틱 용기와 아쉬운 컬러</h3>
+          <p class="text-xs text-sofel-muted leading-relaxed break-keep">
+            다 쓰면 버려지는 일반 플라스틱 케이스와, 손이 잘 안 가는 제한적인 비건 컬러 선택지.
+          </p>
+        </div>
+
+        <div class="bg-sofel-cream rounded-2xl p-5 border border-sofel-creamDark text-center">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sofel-blueLight/70 flex items-center justify-center text-2xl">💧</div>
+          <span class="inline-block text-[11px] font-bold text-sofel-blueDeep mb-1">불편 03</span>
+          <h3 class="text-base font-bold text-sofel-ink mb-2 break-keep">수정 화장할수록 들뜨고 건조한 피부</h3>
+          <p class="text-xs text-sofel-muted leading-relaxed break-keep">
+            오후만 되면 텁텁하고 건조하게 들떠 눈가와 피부가 답답해지는 색조의 부담.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bridge Summary -->
+      <div class="bg-gradient-to-r from-sofel-blueLight/60 via-sofel-blue/30 to-sofel-blueLight/60 rounded-2xl p-6 border border-sofel-blue/40">
+        <p class="text-center text-xs font-bold text-sofel-blueDeep mb-4">그래서 SOFEL(소펠)은 이 3가지를 담았습니다</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="bg-white/90 rounded-xl p-3.5 shadow-sm">
+            <p class="text-xs font-extrabold text-sofel-ink">01. 충격 흡수 패키지</p>
+            <p class="text-[11px] text-sofel-muted mt-1">바이오 생분해 말랑 케이스</p>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3.5 shadow-sm">
+            <p class="text-xs font-extrabold text-sofel-ink">02. 더마 색조 포뮬러</p>
+            <p class="text-[11px] text-sofel-muted mt-1">비건 + 판테놀 + PDRN</p>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3.5 shadow-sm">
+            <p class="text-xs font-extrabold text-sofel-ink">03. 리필형 지속가능 구조</p>
+            <p class="text-[11px] text-sofel-muted mt-1">원하는 컬러만 ‘딸깍’ 교체</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3: 핵심 포인트 1 — 바이오 생분해 충격 흡수 패키지
+    =========================================== -->
+    <section class="px-6 py-16 bg-sofel-cream reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-bold bg-sofel-blueDeep text-white px-2.5 py-1 rounded-full">POINT 01</span>
+        <span class="text-xs font-semibold text-sofel-blueDeep">Package Innovation</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink leading-snug mb-4 break-keep">
+        바이오 생분해 소재로 만든<br />말랑한 충격 흡수 패키지
+      </h2>
+      <p class="text-sm text-sofel-muted leading-relaxed mb-8 break-keep">
+        딱딱하고 쉽게 금 가는 아크릴 하드케이스, 환경에 부담을 주는 일반 플라스틱 대신 <strong>바이오 생분해 소재</strong>의 말랑한 쿠션 범퍼 구조를 적용했습니다. 손끝에 닿는 쫀득한 오브제 감성과 탄성 회복력으로 일상의 작은 낙하 충격을 부드럽게 흡수합니다.
+      </p>
+
+      <!-- Interactive Drop Test Comparison Widget -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-sofel-creamDark">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="text-base font-bold text-sofel-ink">낙하 비교 시뮬레이션</h3>
+            <p class="text-xs text-sofel-muted">버튼을 눌러 두 케이스의 반응을 비교해보세요.</p>
+          </div>
+          <button id="runDropTest" type="button" class="text-xs font-bold bg-sofel-ink text-white px-4 py-2.5 rounded-full hover:bg-sofel-blueDeep transition shrink-0">
+            낙하 테스트 실행하기 ▶
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Hard Case Side -->
+          <div class="bg-sofel-cream rounded-2xl p-4 flex flex-col items-center relative h-52 overflow-hidden border border-sofel-creamDark">
+            <span class="text-[11px] font-bold text-sofel-muted z-10">일반 하드케이스</span>
+            <div id="hardCaseObj" class="mt-3 w-16 h-16 rounded-lg bg-gray-300 border-2 border-gray-400 flex items-center justify-center relative transition">
+              <div class="w-10 h-10 bg-sofel-pink/70 rounded-sm"></div>
+              <span id="crackMark" class="hidden absolute inset-0 flex items-center justify-center text-2xl">💥</span>
+            </div>
+            <div class="w-full h-2 bg-gray-200 rounded-full mt-auto"></div>
+            <p id="hardStatus" class="text-[11px] font-semibold text-rose-500 mt-1.5 h-4"></p>
+          </div>
+
+          <!-- SOFEL Soft Case Side -->
+          <div class="bg-sofel-blueLight/40 rounded-2xl p-4 flex flex-col items-center relative h-52 overflow-hidden border border-sofel-blue/40">
+            <span class="text-[11px] font-bold text-sofel-blueDeep z-10">SOFEL 생분해 말랑 케이스</span>
+            <div id="softCaseObj" class="mt-3 w-16 h-16 rounded-[38%] bg-gradient-to-br from-sofel-blueLight to-sofel-blueDark border-2 border-white flex items-center justify-center shadow-sm">
+              <span class="font-logo text-[11px] text-white tracking-wider">SOFEL</span>
+            </div>
+            <div class="w-full h-2 bg-sofel-blue/40 rounded-full mt-auto"></div>
+            <p id="softStatus" class="text-[11px] font-semibold text-sofel-blueDeep mt-1.5 h-4"></p>
+          </div>
+        </div>
+        <p class="text-[11px] text-sofel-muted/80 mt-4 text-center">
+          ※ 본 시뮬레이션은 구조 이해를 돕기 위한 연출이며, 실제 양산 전 시제품 낙하 테스트 영상을 공개할 예정입니다.
+        </p>
+      </div>
+
+      <!-- Surface Feature Badges -->
+      <div class="grid grid-cols-3 gap-3 mt-5">
+        <div class="bg-white rounded-2xl p-4 text-center border border-sofel-creamDark">
+          <p class="text-lg mb-1">🛡️</p>
+          <p class="text-xs font-bold text-sofel-ink">충격 완화 설계</p>
+          <p class="text-[10px] text-sofel-muted mt-0.5">탄성 회복 구조</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 text-center border border-sofel-creamDark">
+          <p class="text-lg mb-1">✨</p>
+          <p class="text-xs font-bold text-sofel-ink">먼지 부착 최소화</p>
+          <p class="text-[10px] text-sofel-muted mt-0.5">매트 표면 처리</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 text-center border border-sofel-creamDark">
+          <p class="text-lg mb-1">🌱</p>
+          <p class="text-xs font-bold text-sofel-ink">바이오 생분해</p>
+          <p class="text-[10px] text-sofel-muted mt-0.5">환경 부담 절감</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: 핵심 포인트 2 — 비건 + 판테놀 + PDRN ‘더마 색조’ 포뮬러
+    =========================================== -->
+    <section class="px-6 py-16 bg-white reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-bold bg-sofel-blueDeep text-white px-2.5 py-1 rounded-full">POINT 02</span>
+        <span class="text-xs font-semibold text-sofel-blueDeep">Derma Formula</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink leading-snug mb-4 break-keep">
+        메이크업하는 동안에도 피부는<br />편안해야 하니까, 더마 색조
+      </h2>
+      <p class="text-sm text-sofel-muted leading-relaxed mb-8 break-keep">
+        단순히 발색만 예쁜 비건 색조를 넘어, 메이크업이 피부에 머무는 긴 시간 동안 건조함 없이 밀착되도록 피부 케어 성분을 균형 있게 배합했습니다.
+      </p>
+
+      <!-- Ingredient Reason Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div class="bg-sofel-blueLight/35 rounded-2xl p-6 border border-sofel-blue/40">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-sofel-blueDeep font-bold shadow-sm">B5</div>
+            <div>
+              <h3 class="text-base font-bold text-sofel-ink">판테놀 (Panthenol)</h3>
+              <p class="text-[11px] font-medium text-sofel-blueDeep">보습 · 피부 장벽 케어에 도움</p>
+            </div>
+          </div>
+          <p class="text-xs text-sofel-muted leading-relaxed break-keep">
+            수정 화장을 덧바를수록 쉽게 건조해지는 눈가와 피부에 촉촉한 보습감을 더해, 하루 종일 피부 장벽을 편안하게 지켜주는 데 도움을 줍니다.
+          </p>
+        </div>
+
+        <div class="bg-sofel-cream rounded-2xl p-6 border border-sofel-creamDark">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-sofel-blueDeep font-bold text-xs shadow-sm">PDRN</div>
+            <div>
+              <h3 class="text-base font-bold text-sofel-ink">PDRN 성분 함유</h3>
+              <p class="text-[11px] font-medium text-sofel-blueDeep">피부 컨디셔닝 케어에 도움</p>
+            </div>
+          </div>
+          <p class="text-xs text-sofel-muted leading-relaxed break-keep">
+            외부 자극과 잦은 메이크업으로 지치기 쉬운 피부를 고려해, 매끄럽고 편안한 피부 컨디셔닝 케어에 도움을 줄 수 있도록 설계했습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Vegan Certification Notice -->
+      <div class="bg-sofel-cream/80 rounded-2xl p-4 border border-dashed border-sofel-blueDark/60 flex items-start gap-3">
+        <span class="text-lg mt-0.5">🌿</span>
+        <div class="text-xs text-sofel-muted leading-relaxed break-keep">
+          <strong class="text-sofel-ink">비건 인증 추진 현황 안내</strong><br />
+          SOFEL은 동물성 원료를 배제한 비건 포뮬러를 기반으로 개발되었으며, 현재 공식 비건 인증 절차를 추진 중입니다. 최종 인증 완료 시 펀딩 새소식을 통해 투명하게 공유하겠습니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5: 핵심 포인트 3 — 컬러 라인업 & 리필형 지속가능 구조
+    =========================================== -->
+    <section class="px-6 py-16 bg-sofel-cream reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-bold bg-sofel-blueDeep text-white px-2.5 py-1 rounded-full">POINT 03</span>
+        <span class="text-xs font-semibold text-sofel-blueDeep">Color & Refill</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink leading-snug mb-4 break-keep">
+        매일 손이 가는 4구 컬러와<br />‘딸깍’ 교체하는 리필 구조
+      </h2>
+      <p class="text-sm text-sofel-muted leading-relaxed mb-8 break-keep">
+        아래 4가지 쉐이드를 눌러 톤별 무드와 추천 활용법을 확인해 보세요.
+      </p>
+
+      <!-- Interactive 4-Pan Palette Preview -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-sofel-creamDark mb-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+          <!-- Palette Body -->
+          <div class="bg-sofel-blueLight p-4 rounded-[2rem] squishy-shadow border-2 border-white max-w-[260px] mx-auto w-full">
+            <div class="bg-sofel-cream p-3 rounded-[1.4rem] grid grid-cols-2 gap-2.5">
+              <button type="button" data-shade="pink" class="shade-btn aspect-square rounded-xl bg-sofel-pink ring-2 ring-sofel-blueDeep ring-offset-2 transition transform hover:scale-105 flex items-end justify-center p-2">
+                <span class="text-[10px] font-bold text-white drop-shadow">01</span>
+              </button>
+              <button type="button" data-shade="peach" class="shade-btn aspect-square rounded-xl bg-sofel-peach transition transform hover:scale-105 flex items-end justify-center p-2">
+                <span class="text-[10px] font-bold text-white drop-shadow">02</span>
+              </button>
+              <button type="button" data-shade="beige" class="shade-btn aspect-square rounded-xl bg-sofel-beige transition transform hover:scale-105 flex items-end justify-center p-2">
+                <span class="text-[10px] font-bold text-white drop-shadow">03</span>
+              </button>
+              <button type="button" data-shade="shimmer" class="shade-btn aspect-square rounded-xl bg-sofel-shimmer border border-sofel-creamDark transition transform hover:scale-105 flex items-end justify-center p-2 relative overflow-hidden">
+                <span class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/80 to-transparent"></span>
+                <span class="relative text-[10px] font-bold text-sofel-muted">04</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shade Info Panel -->
+          <div id="shadeInfoPanel" class="bg-sofel-cream rounded-2xl p-5 border border-sofel-creamDark">
+            <div class="flex items-center justify-between mb-2">
+              <span id="shadeToneBadge" class="text-[11px] font-bold bg-sofel-blueLight text-sofel-blueDeep px-2.5 py-0.5 rounded-full">쿨톤 추천</span>
+              <span id="shadeFinish" class="text-[11px] font-medium text-sofel-muted">소프트 매트</span>
+            </div>
+            <h3 id="shadeName" class="text-xl font-bold text-sofel-ink mb-2">01. 더스티 핑크</h3>
+            <p id="shadeDesc" class="text-xs text-sofel-muted leading-relaxed break-keep mb-4">
+              차분하게 감도는 뮤트 로즈빛으로 눈가에 부어 보이지 않고 맑은 음영을 더해줍니다.
+            </p>
+            <div class="flex items-center gap-2 text-[11px] text-sofel-ink font-medium">
+              <span class="w-4 h-4 rounded-full bg-sofel-pink inline-block border border-white shadow-sm" id="shadeDot"></span>
+              <span id="shadeTip">활용 팁: 블러셔 겸용으로 맑은 생기 연출</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Refill Guide -->
+      <h3 class="text-lg font-bold text-sofel-ink mb-4 text-center">겉 케이스는 그대로, 3초 ‘딸깍’ 리필 교체</h3>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 text-center border border-sofel-creamDark">
+          <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-sofel-blueLight text-sofel-blueDeep font-bold text-xs flex items-center justify-center">STEP 1</div>
+          <p class="text-xs font-bold text-sofel-ink">홈 누르기</p>
+          <p class="text-[10px] text-sofel-muted mt-1 break-keep">케이스 측면 홈을 가볍게 눌러 분리</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 text-center border border-sofel-creamDark">
+          <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-sofel-blueLight text-sofel-blueDeep font-bold text-xs flex items-center justify-center">STEP 2</div>
+          <p class="text-xs font-bold text-sofel-ink">팬 교체하기</p>
+          <p class="text-[10px] text-sofel-muted mt-1 break-keep">원하는 새 리필 팬을 위치에 맞춰 올림</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 text-center border border-sofel-creamDark">
+          <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-sofel-blueDeep text-white font-bold text-xs flex items-center justify-center">STEP 3</div>
+          <p class="text-xs font-bold text-sofel-ink">‘딸깍’ 고정</p>
+          <p class="text-[10px] text-sofel-muted mt-1 break-keep">소리가 날 때까지 눌러 주면 완성</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 6: 타사 대비 경쟁력 & 차별점 요약
+    =========================================== -->
+    <section class="px-6 py-16 bg-white reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold tracking-widest text-sofel-blueDeep uppercase">Comparison</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink mt-2 break-keep">
+          한눈에 비교하는 SOFEL의 차별점
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-sofel-creamDark">
+        <table class="w-full text-center text-xs border-collapse">
+          <thead>
+            <tr class="bg-sofel-cream text-sofel-muted">
+              <th class="py-3.5 px-3 font-semibold text-left">구분</th>
+              <th class="py-3.5 px-2 font-semibold">기존 트렌드 색조</th>
+              <th class="py-3.5 px-2 font-semibold">기존 비건 색조</th>
+              <th class="py-3.5 px-3 font-extrabold text-sofel-blueDeep bg-sofel-blueLight/70">SOFEL (소펠)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sofel-creamDark">
+            <tr>
+              <td class="py-3.5 px-3 font-bold text-sofel-ink text-left">내구성 (파손 방지)</td>
+              <td class="py-3.5 px-2 text-sofel-muted">취약 (하드케이스)</td>
+              <td class="py-3.5 px-2 text-sofel-muted">보통~취약</td>
+              <td class="py-3.5 px-3 font-bold text-sofel-blueDeep bg-sofel-blueLight/30">우수 (충격 흡수)</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-3 font-bold text-sofel-ink text-left">용기 소재</td>
+              <td class="py-3.5 px-2 text-sofel-muted">일반 플라스틱</td>
+              <td class="py-3.5 px-2 text-sofel-muted">일부 재생 용기</td>
+              <td class="py-3.5 px-3 font-bold text-sofel-blueDeep bg-sofel-blueLight/30">바이오 생분해</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-3 font-bold text-sofel-ink text-left">피부 케어 성분</td>
+              <td class="py-3.5 px-2 text-sofel-muted">발색 중심</td>
+              <td class="py-3.5 px-2 text-sofel-muted">비건 원료 중심</td>
+              <td class="py-3.5 px-3 font-bold text-sofel-blueDeep bg-sofel-blueLight/30">판테놀 · PDRN</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-3 font-bold text-sofel-ink text-left">리필 구조</td>
+              <td class="py-3.5 px-2 text-sofel-muted">대부분 일체형</td>
+              <td class="py-3.5 px-2 text-sofel-muted">일부 지원</td>
+              <td class="py-3.5 px-3 font-bold text-sofel-blueDeep bg-sofel-blueLight/30">원터치 리필형</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-3 font-bold text-sofel-ink text-left">컬러 다양성</td>
+              <td class="py-3.5 px-2 text-sofel-muted">높음</td>
+              <td class="py-3.5 px-2 text-sofel-muted">제한적</td>
+              <td class="py-3.5 px-3 font-bold text-sofel-blueDeep bg-sofel-blueLight/30">데일리~포인트 4구</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-center text-xs font-semibold text-sofel-blueDeep mt-5 bg-sofel-blueLight/30 py-3 px-4 rounded-xl">
+        “비건 인증 추진 + 더마 성분 + 파손 걱정 없는 패키지”로 가치소비와 실용성을 동시에!
+      </p>
+    </section>
+
+    <!-- ==========================================
+         SECTION 7: 사용법 & 리워드(가격) 구성
+    =========================================== -->
+    <section id="rewards" class="px-6 py-16 bg-sofel-cream reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold tracking-widest text-sofel-blueDeep uppercase">Rewards</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink mt-2">사용법 & 리워드 구성</h2>
+        <p class="text-xs text-sofel-muted mt-2 break-keep">
+          데일리 음영 메이크업부터 오후 수정 화장까지, 손가락이나 브러쉬로 가볍게 펴 발라 주세요.
+        </p>
+      </div>
+
+      <!-- Reward Cards -->
+      <div class="space-y-4">
+        <!-- Reward 1 -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-sofel-blueDeep shadow-sm relative">
+          <span class="inline-block text-[10px] font-bold bg-sofel-blueDeep text-white px-2.5 py-0.5 rounded-full mb-2">슈퍼얼리버드 · 100개 한정</span>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-sofel-ink">[본품 + 리필 세트]</h3>
+              <p class="text-xs text-sofel-muted mt-1">SOFEL 4구 본품 1개 + 리필 팬 1종 + 전용 파우치</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <p class="text-xs text-sofel-muted line-through">정가 42,000원</p>
+              <div class="flex items-baseline sm:justify-end gap-1.5">
+                <span class="text-sm font-extrabold text-rose-500">31%</span>
+                <span class="text-2xl font-extrabold text-sofel-ink">28,900원</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-reward="슈퍼얼리버드 [본품 + 리필 세트] (28,900원)" class="select-reward-btn mt-4 w-full py-2.5 rounded-xl bg-sofel-blueDeep text-white text-xs font-bold hover:bg-sofel-ink transition">
+            이 리워드 선택하기
+          </button>
+        </div>
+
+        <!-- Reward 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-sofel-creamDark shadow-sm">
+          <span class="inline-block text-[10px] font-bold bg-sofel-blueLight text-sofel-blueDeep px-2.5 py-0.5 rounded-full mb-2">얼리버드 · 200개 한정</span>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-sofel-ink">[본품 단품]</h3>
+              <p class="text-xs text-sofel-muted mt-1">SOFEL 4구 말랑 케이스 본품 1개</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <p class="text-xs text-sofel-muted line-through">정가 29,000원</p>
+              <div class="flex items-baseline sm:justify-end gap-1.5">
+                <span class="text-sm font-extrabold text-rose-500">24%</span>
+                <span class="text-2xl font-extrabold text-sofel-ink">21,900원</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-reward="얼리버드 [본품 단품] (21,900원)" class="select-reward-btn mt-4 w-full py-2.5 rounded-xl bg-sofel-cream text-sofel-ink border border-sofel-creamDark text-xs font-bold hover:bg-sofel-blueLight/60 transition">
+            이 리워드 선택하기
+          </button>
+        </div>
+
+        <!-- Reward 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-sofel-creamDark shadow-sm">
+          <span class="inline-block text-[10px] font-bold bg-sofel-creamDark text-sofel-muted px-2.5 py-0.5 rounded-full mb-2">리필 구성</span>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-sofel-ink">[리필 듀오 패키지]</h3>
+              <p class="text-xs text-sofel-muted mt-1">교체용 리필 팬 2개 구성 (기존 케이스 보유자용)</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <p class="text-xs text-sofel-muted line-through">정가 26,000원</p>
+              <div class="flex items-baseline sm:justify-end gap-1.5">
+                <span class="text-sm font-extrabold text-rose-500">27%</span>
+                <span class="text-2xl font-extrabold text-sofel-ink">18,900원</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-reward="리필 듀오 패키지 (18,900원)" class="select-reward-btn mt-4 w-full py-2.5 rounded-xl bg-sofel-cream text-sofel-ink border border-sofel-creamDark text-xs font-bold hover:bg-sofel-blueLight/60 transition">
+            이 리워드 선택하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 8: 메이커 소개 & 펀딩금 사용 계획
+    =========================================== -->
+    <section class="px-6 py-16 bg-white reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold tracking-widest text-sofel-blueDeep uppercase">Maker Story</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink mt-2">메이커 소개 & 펀딩금 사용 계획</h2>
+      </div>
+
+      <div class="bg-sofel-cream rounded-2xl p-6 border border-sofel-creamDark mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-12 h-12 rounded-2xl bg-sofel-blueLight text-sofel-blueDeep font-logo text-lg flex items-center justify-center shadow-sm">P</div>
+          <div>
+            <h3 class="text-base font-bold text-sofel-ink">피사제팀</h3>
+            <p class="text-xs text-sofel-blueDeep font-medium">유한대학교 의료뷰티학과 기반 기획팀</p>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-sofel-muted leading-relaxed break-keep">
+          전공에서 배운 피부 과학과 화장품 처방 지식을 바탕으로, “매일 쓰는 색조도 피부와 환경에 덜 부담스럽고, 파우치 안에서 깨지지 않을 순 없을까?”라는 작은 질문에서 SOFEL(소펠) 프로젝트를 시작했습니다.
+        </p>
+      </div>
+
+      <!-- Funding Allocation Bars -->
+      <div class="space-y-3 mb-8">
+        <h3 class="text-sm font-bold text-sofel-ink mb-2">펀딩금 사용 계획</h3>
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-sofel-ink">생분해 금형 제작</span>
+            <span class="font-bold text-sofel-blueDeep">40%</span>
+          </div>
+          <div class="w-full h-2.5 bg-sofel-creamDark rounded-full overflow-hidden">
+            <div class="h-full bg-sofel-blueDeep rounded-full" style="width: 40%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-sofel-ink">제품 양산</span>
+            <span class="font-bold text-sofel-blueDeep">30%</span>
+          </div>
+          <div class="w-full h-2.5 bg-sofel-creamDark rounded-full overflow-hidden">
+            <div class="h-full bg-sofel-blueDark rounded-full" style="width: 30%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-sofel-ink">비건 · 피부 테스트 인증</span>
+            <span class="font-bold text-sofel-blueDeep">20%</span>
+          </div>
+          <div class="w-full h-2.5 bg-sofel-creamDark rounded-full overflow-hidden">
+            <div class="h-full bg-sofel-blue rounded-full" style="width: 20%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-sofel-ink">친환경 패키징</span>
+            <span class="font-bold text-sofel-blueDeep">10%</span>
+          </div>
+          <div class="w-full h-2.5 bg-sofel-creamDark rounded-full overflow-hidden">
+            <div class="h-full bg-sofel-blueLight rounded-full" style="width: 10%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="grid grid-cols-3 gap-2 text-center bg-sofel-blueLight/30 rounded-2xl p-4 border border-sofel-blueLight">
+        <div>
+          <p class="text-[10px] font-bold text-sofel-blueDeep">STEP 1</p>
+          <p class="text-xs font-bold text-sofel-ink mt-0.5">펀딩 종료</p>
+          <p class="text-[10px] text-sofel-muted">최종 결제 진행</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold text-sofel-blueDeep">STEP 2</p>
+          <p class="text-xs font-bold text-sofel-ink mt-0.5">생산 및 검수</p>
+          <p class="text-[10px] text-sofel-muted">금형·충진·품질 확인</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold text-sofel-blueDeep">STEP 3</p>
+          <p class="text-xs font-bold text-sofel-ink mt-0.5">순차 발송</p>
+          <p class="text-[10px] text-sofel-muted">친환경 택배 출고</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 9: 자주 묻는 질문 (FAQ / Accordion)
+         EXACTLY 4 questions only
+    =========================================== -->
+    <section class="px-6 py-16 bg-sofel-cream reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold tracking-widest text-sofel-blueDeep uppercase">FAQ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-sofel-ink mt-2">자주 묻는 질문</h2>
+      </div>
+
+      <div class="space-y-3" id="faqList">
+        <!-- Q1 -->
+        <div class="faq-item bg-white rounded-2xl border border-sofel-creamDark overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-sm font-bold text-sofel-ink break-keep">
+              <span class="text-sofel-blueDeep mr-1">Q1.</span> 말랑한 재질이면 파우치 속 먼지가 많이 묻지 않나요?
+            </span>
+            <svg class="faq-icon w-4 h-4 text-sofel-muted shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="text-xs text-sofel-muted leading-relaxed pb-4 border-t border-sofel-creamDark pt-3 break-keep">
+              먼지 부착을 최소화하도록 표면 처리를 적용하여 일상적인 파우치 휴대 시에도 깔끔하게 관리할 수 있습니다. 오염 시 마른 티슈나 물티슈로 가볍게 닦아주세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item bg-white rounded-2xl border border-sofel-creamDark overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-sm font-bold text-sofel-ink break-keep">
+              <span class="text-sofel-blueDeep mr-1">Q2.</span> 리필은 어떻게 교체하고 별도 구매도 가능한가요?
+            </span>
+            <svg class="faq-icon w-4 h-4 text-sofel-muted shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="text-xs text-sofel-muted leading-relaxed pb-4 border-t border-sofel-creamDark pt-3 break-keep">
+              케이스 하단(또는 측면)의 홈을 눌러 다 쓴 팬을 분리한 뒤, 새 리필 팬을 ‘딸깍’ 소리가 날 때까지 끼워주면 됩니다. 펀딩 이후에도 리필 단품 별도 구매가 가능하도록 운영할 예정입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item bg-white rounded-2xl border border-sofel-creamDark overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-sm font-bold text-sofel-ink break-keep">
+              <span class="text-sofel-blueDeep mr-1">Q3.</span> 컬러 발색이 모니터나 사진과 다를 수 있나요?
+            </span>
+            <svg class="faq-icon w-4 h-4 text-sofel-muted shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="text-xs text-sofel-muted leading-relaxed pb-4 border-t border-sofel-creamDark pt-3 break-keep">
+              조명과 기기 해상도에 따라 약간의 색상 차이가 있을 수 있습니다. 본 페이지 내 웜/쿨 톤별 자연광·실내광 비교 컷을 함께 참고해 주세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item bg-white rounded-2xl border border-sofel-creamDark overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-sm font-bold text-sofel-ink break-keep">
+              <span class="text-sofel-blueDeep mr-1">Q4.</span> 제품 유통기한과 보관 방법은 어떻게 되나요?
+            </span>
+            <svg class="faq-icon w-4 h-4 text-sofel-muted shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="text-xs text-sofel-muted leading-relaxed pb-4 border-t border-sofel-creamDark pt-3 break-keep">
+              개봉 전 제조일로부터 OO개월(개봉 후 OO개월 권장)이며, 직사광선을 피한 서늘한 곳에 보관해 주세요.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 10: 필수 고시 정보 & 환불/배송 안내
+    =========================================== -->
+    <section class="px-6 py-16 bg-white border-t border-sofel-creamDark reveal">
+      <h2 class="text-lg font-bold text-sofel-ink mb-4">화장품 상품정보제공고시</h2>
+      <div class="border border-sofel-creamDark rounded-2xl overflow-hidden text-xs">
+        <table class="w-full border-collapse">
+          <tbody class="divide-y divide-sofel-creamDark">
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink w-1/3">용량/중량</th>
+              <td class="px-3 py-2.5 text-sofel-muted">본품 상세페이지 내 별도 표기 (추후 확정)</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">제품 주요 사양</th>
+              <td class="px-3 py-2.5 text-sofel-muted">모든 피부용</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">사용기한</th>
+              <td class="px-3 py-2.5 text-sofel-muted">개봉 전 제조일로부터 OO개월 (개봉 후 OO개월 권장)</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">사용방법</th>
+              <td class="px-3 py-2.5 text-sofel-muted">손가락이나 브러쉬에 적당량을 취해 부드럽게 펴 발라 줍니다.</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">제조업자 / 책임판매업자</th>
+              <td class="px-3 py-2.5 text-sofel-muted">추후 기재 (OEM 제조사 / 피사제팀)</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">제조국</th>
+              <td class="px-3 py-2.5 text-sofel-muted">대한민국</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">전성분</th>
+              <td class="px-3 py-2.5 text-sofel-muted">최종 양산 확정 후 전성분 별도 공개 (비건 포뮬러, 판테놀, PDRN 함유)</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">기능성 심사 유무</th>
+              <td class="px-3 py-2.5 text-sofel-muted">해당 없음</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">사용 시 주의사항</th>
+              <td class="px-3 py-2.5 text-sofel-muted leading-relaxed">
+                1) 화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우 전문의 등과 상담할 것<br />
+                2) 상처가 있는 부위 등에는 사용을 자제할 것<br />
+                3) 어린이의 손이 닿지 않는 곳에 보관하고, 직사광선을 피해서 보관할 것
+              </td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">품질보증기준</th>
+              <td class="px-3 py-2.5 text-sofel-muted">본 제품에 이상이 있을 경우 공정거래위원회 고시 「소비자분쟁해결기준」에 의해 보상해 드립니다.</td>
+            </tr>
+            <tr>
+              <th class="bg-sofel-cream px-3 py-2.5 text-left font-semibold text-sofel-ink">소비자상담번호</th>
+              <td class="px-3 py-2.5 text-sofel-muted">010-0000-0000 (피사제팀 고객센터 / 추후 확정)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Shipping & Refund Policy -->
+      <div class="mt-6 bg-sofel-cream rounded-2xl p-4 text-xs text-sofel-muted leading-relaxed space-y-1.5">
+        <p class="font-bold text-sofel-ink">배송 및 교환·환불 안내</p>
+        <p>• 리워드는 펀딩 종료 및 최종 결제 완료 후 순차 발송됩니다. (도서·산간 지역 추가 배송비 발생 가능)</p>
+        <p>• 제품 불량 및 오배송의 경우 수령일로부터 7일 이내 교환/환불이 가능합니다.</p>
+        <p>• 단순 변심에 의한 교환·환불은 플랫폼 정책 및 미개봉 상태에 한해 적용됩니다.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Confirmation Bar (Reward Selection Toast) -->
+  <div id="rewardBar" class="fixed bottom-0 left-0 right-0 z-50 translate-y-full transition-transform duration-300 px-4 pb-4 pointer-events-none">
+    <div class="max-w-[740px] mx-auto bg-sofel-ink text-white rounded-2xl px-5 py-3.5 shadow-2xl flex items-center justify-between gap-3 pointer-events-auto">
+      <div class="min-w-0">
+        <p class="text-[10px] text-sofel-blueLight font-semibold">선택한 리워드</p>
+        <p id="selectedRewardText" class="text-xs sm:text-sm font-bold truncate"></p>
+      </div>
+      <button id="closeRewardBar" type="button" class="text-xs font-bold bg-sofel-blueDeep hover:bg-sofel-blueDark px-4 py-2 rounded-xl shrink-0 transition">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Squishy Compact Interaction
+    const heroCompact = document.getElementById('heroCompact');
+    const squishBtn = document.getElementById('squishBtn');
+    function triggerSquish() {
+      heroCompact.classList.remove('is-squished');
+      void heroCompact.offsetWidth; // reflow
+      heroCompact.classList.add('is-squished');
+    }
+    heroCompact.addEventListener('click', triggerSquish);
+    squishBtn.addEventListener('click', triggerSquish);
+
+    // 2. Interactive Drop Test Comparison
+    const runDropTest = document.getElementById('runDropTest');
+    const hardCaseObj = document.getElementById('hardCaseObj');
+    const softCaseObj = document.getElementById('softCaseObj');
+    const crackMark = document.getElementById('crackMark');
+    const hardStatus = document.getElementById('hardStatus');
+    const softStatus = document.getElementById('softStatus');
+
+    runDropTest.addEventListener('click', () => {
+      hardCaseObj.classList.remove('anim-hard-drop');
+      softCaseObj.classList.remove('anim-soft-drop');
+      crackMark.classList.add('hidden');
+      hardStatus.textContent = '';
+      softStatus.textContent = '';
+
+      void hardCaseObj.offsetWidth;
+      hardCaseObj.classList.add('anim-hard-drop');
+      softCaseObj.classList.add('anim-soft-drop');
+
+      setTimeout(() => {
+        crackMark.classList.remove('hidden');
+        hardStatus.textContent = '충격으로 파손!';
+      }, 650);
+
+      setTimeout(() => {
+        softStatus.textContent = '말랑하게 탄성 복원!';
+      }, 950);
+    });
+
+    // 3. Interactive 4-Shade Palette Switcher
+    const shades = {
+      pink: {
+        name: '01. 더스티 핑크',
+        tone: '쿨톤 추천',
+        finish: '소프트 매트',
+        color: '#E4A8B2',
+        desc: '차분하게 감도는 뮤트 로즈빛으로 눈가에 부어 보이지 않고 맑은 음영을 더해줍니다.',
+        tip: '활용 팁: 블러셔 겸용으로 맑은 생기 연출'
+      },
+      peach: {
+        name: '02. 소프트 피치',
+        tone: '웜톤 추천',
+        finish: '벨벳 매트',
+        color: '#F0B69F',
+        desc: '부드러운 살구빛이 피부에 자연스럽게 녹아들어 화사한 데일리 베이스를 완성합니다.',
+        tip: '활용 팁: 눈두덩 전체에 얇게 깔아 톤 정돈'
+      },
+      beige: {
+        name: '03. 웜 베이지',
+        tone: '뉴트럴 · 웜톤',
+        finish: '파인 매트',
+        color: '#DEC0A8',
+        desc: '텁텁함 없이 깊이감을 더하는 뉴트럴 음영 컬러로 또렷한 눈매 연출에 적합합니다.',
+        tip: '활용 팁: 쌍꺼풀 라인 및 삼각존 음영'
+      },
+      shimmer: {
+        name: '04. 페일 쉬머',
+        tone: '전체 톤 공용',
+        finish: '펄 쉬머',
+        color: '#F3ECE5',
+        desc: '가루 날림을 줄인 잔잔한 펄감으로 애교살과 눈두덩 중앙에 맑은 빛을 더해줍니다.',
+        tip: '활용 팁: 손가락으로 톡톡 얹어 포인트 연출'
+      }
+    };
+
+    const shadeBtns = document.querySelectorAll('.shade-btn');
+    shadeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        shadeBtns.forEach(b => b.classList.remove('ring-2', 'ring-sofel-blueDeep', 'ring-offset-2'));
+        btn.classList.add('ring-2', 'ring-sofel-blueDeep', 'ring-offset-2');
+        const info = shades[btn.dataset.shade];
+        document.getElementById('shadeName').textContent = info.name;
+        document.getElementById('shadeToneBadge').textContent = info.tone;
+        document.getElementById('shadeFinish').textContent = info.finish;
+        document.getElementById('shadeDesc').textContent = info.desc;
+        document.getElementById('shadeTip').textContent = info.tip;
+        document.getElementById('shadeDot').style.backgroundColor = info.color;
+      });
+    });
+
+    // 4. FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const item = toggle.closest('.faq-item');
+        const isOpen = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isOpen) item.classList.add('active');
+      });
+    });
+
+    // 5. Reward Selection Confirmation Bar
+    const rewardBar = document.getElementById('rewardBar');
+    const selectedRewardText = document.getElementById('selectedRewardText');
+    document.querySelectorAll('.select-reward-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRewardText.textContent = btn.dataset.reward;
+        rewardBar.classList.remove('translate-y-full');
+      });
+    });
+    document.getElementById('closeRewardBar').addEventListener('click', () => {
+      rewardBar.classList.add('translate-y-full');
+    });
+
+    // 6. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
